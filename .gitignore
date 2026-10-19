@@ -14,3 +14,6 @@ __pycache__/
 # Session tooling artifacts
 .playwright-mcp/
 .remember/
+
+# Third-party video corpus (Remote Chess Academy) - local study only, not redistributed
+data/rca/
