@@ -1,0 +1,4 @@
+# Test and lint dependencies for CI. The toolkit itself also uses zstandard
+# (puzzles.py fetch) and a Stockfish binary, neither of which the tests need.
+python-chess>=1.11,<2
+ruff>=0.15,<1

@@ -1,5 +1,7 @@
 # Chess Improvement Lab
 
+[![CI](https://img.shields.io/github/actions/workflow/status/jdardash/chess-improvement-lab/ci.yml?branch=main&label=CI)](https://github.com/jdardash/chess-improvement-lab/actions/workflows/ci.yml)
+
 A personal, data-driven chess training system. It syncs every game from
 chess.com, reviews them with Stockfish, mines the blunders for what they give
 away, and compiles all of it into **one offline HTML page** that drills exactly
@@ -73,6 +75,20 @@ Rebuilding the page's JavaScript is only needed if `tools/webapp/src` changes:
 cd tools/webapp && npm install
 npx esbuild src/app.js --bundle --format=iife --minify --target=es2022 \
     --outfile=../vendor/bundle.js
+```
+
+## Tests and lint
+
+Smoke tests cover the logic that runs without a browser or an engine: the
+clock and opening parsing in `analyze.py`, the tactic-motif detector in
+`puzzles.py` (recomputed against every stored blunder), data-file integrity,
+and the deck builder in the page code. CI runs them on every push and PR.
+
+```sh
+python -m pip install -r requirements-dev.txt
+ruff check .                                   # Python lint
+python -m unittest discover -s tests -v        # Python tests
+cd tools/webapp && npm ci && npm run lint && npm test   # JS lint and tests
 ```
 
 ## Measurement notes

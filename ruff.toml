@@ -1,0 +1,12 @@
+# Ruff defaults (E4, E7, E9, F). Passes on the current code; the two existing
+# findings are listed in the PR as findings not fixed rather than edited here.
+target-version = "py312"
+extend-exclude = ["tools/stockfish", "graphify-out"]
+
+[lint]
+# Explicit so a ruff upgrade that changes the default rule set cannot break CI.
+select = ["E4", "E7", "E9", "F"]
+
+[lint.per-file-ignores]
+"tools/analyze.py" = ["E741"]
+"tools/build_page.py" = ["F841"]
