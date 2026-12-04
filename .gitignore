@@ -17,3 +17,17 @@ __pycache__/
 
 # Third-party video corpus (Remote Chess Academy) - local study only, not redistributed
 data/rca/
+
+# Environment, logs, virtualenvs, OS junk
+.env
+.env.*
+!.env.example
+*.log
+.venv/
+venv/
+.ruff_cache/
+.pytest_cache/
+dist/
+build/
+Thumbs.db
+.DS_Store
